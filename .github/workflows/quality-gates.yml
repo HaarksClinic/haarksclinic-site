@@ -43,6 +43,10 @@ jobs:
         working-directory: head
         run: python3 .github/scripts/release_gate.py
 
+      - name: Stylesheet versions current
+        working-directory: head
+        run: python3 scripts/version_assets.py --check
+
       - name: Visual regression (base vs head)
         env:
           CHROME: google-chrome
