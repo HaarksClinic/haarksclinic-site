@@ -14,7 +14,7 @@ The daily **Update surgical evidence** workflow commits `intelligence/evidence.j
 Revert the merge commit in a PR (`gh pr revert <number>` or `git revert -m 1 <merge-sha>`), merge it, and let Pages redeploy. Do not force-push `main`. Every deployed state corresponds to a commit on `main`, so any earlier state can be restored this way.
 
 ## Checking live
-- Browsers may keep a page for up to **10 minutes** (`Cache-Control: max-age=600` from GitHub Pages). Cloudflare does not cache the HTML (`cf-cache-status: DYNAMIC`).
+- Browsers may keep a page for up to **10 minutes** (`Cache-Control: max-age=600` from GitHub Pages). Cloudflare does not cache the HTML (`cf-cache-status: DYNAMIC`), but it does cache `.css` for up to 10 minutes. Stylesheet links therefore carry a content hash (`?v=…`) so new HTML never pairs with old CSS: after editing any local `.css`, run `python3 scripts/version_assets.py` (the "Quality gates" PR check fails if a stamp is stale).
 - Cloudflare **Email Obfuscation** rewrites email addresses in served HTML (`/cdn-cgi/l/email-protection`), so live HTML is never byte-identical to the repo; compare after decoding.
 - `haarksclinic-site.vercel.app` is a separate copy built from `main` by an existing Vercel integration. It is not on the domain; its pages declare www canonicals.
 
