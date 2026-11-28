@@ -1,0 +1,32 @@
+{
+  "title": "Clinical Advisory & Product Development Panel",
+  "slots": 10,
+  "members": [
+    {
+      "id": "inchara-jp",
+      "name": "Dr. Inchara J. P.",
+      "qualifications": "MBBS",
+      "designation": "Second-Year OBG Resident",
+      "department": "Obstetrics & Gynaecology",
+      "institution": "SNMC Medical College",
+      "city": "Bagalkot",
+      "region": "Karnataka",
+      "country": "India",
+      "photo": "/advisory-panel/img/inchara-jp.webp",
+      "photoFallback": "/advisory-panel/img/inchara-jp.jpg"
+    },
+    {
+      "id": "nagabhshan-b",
+      "name": "Dr. Nagabhshan B.",
+      "qualifications": "MBBS, MD (Pulmonology)",
+      "designation": "Assistant Professor",
+      "department": "Pulmonology",
+      "institution": "Rajiv Gandhi Chest Diseases",
+      "city": "Bengaluru",
+      "region": "Karnataka",
+      "country": "India",
+      "photo": null,
+      "photoFallback": null
+    }
+  ]
+}
