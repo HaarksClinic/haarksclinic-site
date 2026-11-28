@@ -285,7 +285,7 @@
       --border-soft: rgba(255,255,255,0.06);
       --alt-bg: #0A0A0A;
       --muted: #8E8E93;
-      --muted-dim: rgba(142,142,147,0.55);
+      --muted-dim: rgba(142,142,147,0.9);
       --green: #22C55E;
       --green-text: #4ADE80;
       --success: #30D158;
@@ -819,8 +819,8 @@
       display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 9999px;
       background: var(--hp-c); color: #fff; font-size: 17px; font-weight: 600; user-select: none;
     }
-    #pricing .hp-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
-    #pricing .hp-dot { width: 9px; height: 9px; border-radius: 9999px; background: #3A3A3F; transition: width 0.2s, background 0.2s; padding: 0; }
+    #pricing .hp-dots { display: flex; justify-content: center; gap: 0; margin-top: 14px; }
+    #pricing .hp-dot { width: 9px; height: 9px; box-sizing: content-box; padding: 7.5px; background: #3A3A3F; background-clip: content-box; border-radius: 9999px; transition: width 0.2s, background 0.2s; }
     #pricing .hp-dot[aria-current="true"] { width: 24px; background: #0A84FF; }
     #pricing .hp-note { max-width: 640px; margin: 28px auto 0; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted-dim); }
     @media (max-width: 420px) {
@@ -1049,7 +1049,7 @@
     /* ─── TRUST STRIP ─── */
     .trust-strip { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:18px 0; background:rgba(10,10,10,0.8); }
     .trust-items { display:flex; align-items:center; justify-content:center; gap:32px; flex-wrap:wrap; }
-    .trust-strip .trust-item { display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(142,142,147,0.7); font-weight:500; }
+    .trust-strip .trust-item { display:flex; align-items:center; gap:8px; font-size:13px; color:rgba(142,142,147,0.95); font-weight:500; }
     .trust-strip .trust-item svg { color:var(--primary); flex-shrink:0; }
     .trust-divider { width:1px; height:18px; background:var(--border); flex-shrink:0; }
     @media(max-width:767px) { .trust-divider { display:none; } .trust-items { gap:20px; } }
@@ -2007,7 +2007,7 @@
       <div class="spec-q-card"><div class="spec-q-name">Obstetrics &amp; Gynaecology</div><div class="spec-q-query">"Which protocol did I follow for my recent placenta praevia caesareans?"</div></div>
       <div class="spec-q-card"><div class="spec-q-name">Paediatric Surgery</div><div class="spec-q-query">"Show me my previous paediatric hernia repairs and the techniques I used."</div></div>
     </div>
-    <p class="spec-q-note">Each example retrieves from a surgeon's own documented records. Orthopaedics is demonstrated in the product today; depth in other specialties grows as we onboard surgeons in each field. Haarks surfaces your own knowledge and is not a diagnostic or clinical decision-support tool. <a href="/specialties" style="color:var(--primary);">Explore specialties →</a></p>
+    <p class="spec-q-note">Each example retrieves from a surgeon's own documented records. Orthopaedics is demonstrated in the product today; depth in other specialties grows as we onboard surgeons in each field. Haarks surfaces your own knowledge and is not a diagnostic or clinical decision-support tool. <a href="/specialties" style="color:var(--primary);text-decoration:underline;text-underline-offset:2px;">Explore specialties →</a></p>
   </div>
 </section>
 

@@ -241,7 +241,7 @@ footer .container{max-width:1280px}
 .footer-links a{font-size:14px;font-weight:500;color:var(--muted)}
 .footer-links a:hover{color:#fff;text-decoration:none}
 .footer-copy{font-size:12px;color:var(--muted);font-weight:500}
-.footer-disclaimer{font-size:10px;color:rgba(142,142,147,.6);text-transform:uppercase;letter-spacing:.05em;line-height:1.8;max-width:896px;margin-bottom:16px}
+.footer-disclaimer{font-size:10px;color:rgba(142,142,147,.9);text-transform:uppercase;letter-spacing:.05em;line-height:1.8;max-width:896px;margin-bottom:16px}
 
 @media (max-width:600px){.legal-header h1{font-size:32px}.legal-header{padding:56px 0 32px}}
 
