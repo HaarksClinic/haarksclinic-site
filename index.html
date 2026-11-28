@@ -522,52 +522,96 @@
     .founding-note { font-size: 12px; color: var(--muted-dim); margin-top: 16px; }
 
     /* ─── PRICING ─── */
-    .billing-toggle {
-      display: flex; align-items: center; justify-content: center; gap: 14px; margin: 40px 0 52px;
+    #pricing .hp-head { text-align: center; max-width: 720px; margin: 0 auto; }
+    #pricing .hp-title { font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: #fff; line-height: 1.1; }
+    #pricing .hp-sub { font-size: 17px; color: var(--muted); margin-top: 12px; }
+    #pricing .hp-toggle {
+      display: flex; align-items: center; gap: 4px; width: fit-content; max-width: 100%;
+      margin: 32px auto 40px; padding: 5px; border-radius: 9999px;
+      background: #15171C; border: 1px solid rgba(255,255,255,0.08);
     }
-    .billing-lbl { font-size: 14px; font-weight: 500; color: var(--muted); transition: color 0.2s; }
-    .billing-lbl.active { color: #fff; }
-    .toggle-pill {
-      width: 44px; height: 24px; border-radius: 12px; background: var(--border);
-      position: relative; transition: background 0.2s; flex-shrink: 0; cursor: pointer; border: none;
+    #pricing .hp-opt {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 9999px;
+      font-size: 15px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: background 0.2s, color 0.2s;
     }
-    .toggle-pill.on { background: var(--primary); }
-    .toggle-thumb {
-      position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
-      border-radius: 50%; background: #fff; transition: left 0.2s;
+    #pricing .hp-opt[aria-pressed="true"] { background: #0A84FF; color: #fff; font-weight: 600; }
+    #pricing .hp-save {
+      font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 9999px;
+      background: rgba(255,255,255,0.14); color: #fff;
     }
-    .toggle-pill.on .toggle-thumb { left: 23px; }
-
-    .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 1152px; margin: 0 auto; }
-    .price-card {
-      padding: 32px; border-radius: var(--radius-xl); background: var(--surface-b);
-      border: 1px solid var(--border); position: relative; display: flex; flex-direction: column;
-      transition: border-color 0.25s ease;
+    #pricing .hp-track {
+      display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 4px 32px 8px; margin: 0 -24px; scroll-padding: 0 32px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
-    .price-card:hover { border-color: rgba(10,132,255,0.22); }
-    .price-card.popular { border-color: var(--primary); box-shadow: 0 0 32px rgba(10,132,255,0.14); }
-    .popular-badge {
-      position: absolute; top: -1px; left: 50%; transform: translate(-50%, -50%);
-      padding: 4px 14px; background: var(--primary); color: #000;
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      border-radius: 9999px;
+    #pricing .hp-track::-webkit-scrollbar { display: none; }
+    #pricing .hp-card {
+      --hp-c: #19D3F5; --hp-tint: rgba(25,211,245,0.12);
+      flex: 0 0 100%; scroll-snap-align: center; position: relative;
+      display: flex; flex-direction: column; padding: 28px 24px 26px;
+      background: #0C1018; border: 2px solid var(--hp-c); border-radius: 28px; overflow: hidden;
     }
-    .price-eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px; min-height: 14px; }
-    .price-name { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 4px; }
-    .price-amount-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
-    .price-amount { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; }
-    .price-period { font-size: 13px; color: var(--muted); }
-    .price-desc { font-size: 13px; color: var(--muted); line-height: 1.5; min-height: 36px; margin-bottom: 20px; font-weight: 300; }
-    .price-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; flex-grow: 1; }
-    .price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); }
-    .price-features svg { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; }
-    .price-card.popular .price-features svg { color: var(--primary); }
-    .price-card:not(.popular) .price-features svg { color: var(--border); }
-    .price-btn { width: 100%; height: 42px; font-size: 14px; border-radius: var(--radius-md); }
-    .price-btn-ghost { border: 1px solid var(--border); color: #fff; background: transparent; }
-    .price-btn-ghost:hover { background: var(--surface-c); }
-    .pricing-footer { text-align: center; font-size: 11px; color: var(--muted-dim); margin-top: 36px; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.8; }
-    .pricing-trial-note { text-align: center; font-size: 13px; color: var(--primary); font-weight: 500; margin-bottom: 36px; }
+    #pricing .hp-card::before {
+      content: ""; position: absolute; top: 0; right: 14%; width: 24%; height: 2px;
+      background: rgba(255,255,255,0.85); box-shadow: 0 0 18px 4px var(--hp-c); opacity: 0.6;
+    }
+    #pricing .hp-advanced { --hp-c: #A855F7; --hp-tint: rgba(168,85,247,0.14); }
+    #pricing .hp-pro { --hp-c: #F59E0B; --hp-tint: rgba(245,158,11,0.14); }
+    #pricing .hp-badge {
+      align-self: flex-start; margin-bottom: 14px; padding: 4px 14px; border-radius: 9999px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--hp-c);
+      background: var(--hp-tint); border: 1px solid var(--hp-c);
+    }
+    #pricing .hp-id { display: flex; align-items: center; gap: 14px; }
+    #pricing .hp-icon {
+      flex: 0 0 52px; width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--hp-c); background: var(--hp-tint);
+    }
+    #pricing .hp-icon svg { width: 26px; height: 26px; }
+    #pricing .hp-name { font-family: var(--font-body); font-size: 24px; font-weight: 600; color: #fff; letter-spacing: -0.02em; line-height: 1.2; }
+    #pricing .hp-desc { font-size: 14px; color: var(--muted); line-height: 1.4; }
+    #pricing .hp-price-row { display: flex; align-items: baseline; flex-wrap: wrap; margin-top: 22px; }
+    #pricing .hp-price { font-family: var(--font-body); font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: var(--hp-c); }
+    #pricing .hp-period { font-size: 16px; color: var(--muted); margin-left: 2px; }
+    #pricing .hp-renew { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    #pricing .hp-pay {
+      align-self: flex-start; margin-top: 12px; padding: 6px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: #E5E5EA; background: #161A22;
+    }
+    #pricing .hp-rule { border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 24px 0 20px; }
+    #pricing .hp-feat-h { font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 14px; }
+    #pricing .hp-feats { list-style: none; display: flex; flex-direction: column; gap: 14px; flex-grow: 1; margin-bottom: 26px; }
+    #pricing .hp-feats li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #E5E5EA; line-height: 1.35; }
+    #pricing .hp-check {
+      flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: var(--hp-c);
+      display: flex; align-items: center; justify-content: center;
+    }
+    #pricing .hp-check svg { width: 13px; height: 13px; }
+    #pricing .hp-included {
+      display: flex; align-items: center; justify-content: center; height: 50px; border-radius: 9999px;
+      background: var(--hp-c); color: #fff; font-size: 17px; font-weight: 600; user-select: none;
+    }
+    #pricing .hp-dots { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+    #pricing .hp-dot { width: 9px; height: 9px; border-radius: 9999px; background: #3A3A3F; transition: width 0.2s, background 0.2s; padding: 0; }
+    #pricing .hp-dot[aria-current="true"] { width: 24px; background: #0A84FF; }
+    #pricing .hp-note { max-width: 640px; margin: 28px auto 0; text-align: center; font-size: 14px; line-height: 1.6; color: var(--muted-dim); }
+    @media (max-width: 420px) {
+      #pricing .hp-opt { padding: 9px 11px; font-size: 13px; gap: 6px; }
+      #pricing .hp-save { font-size: 11px; padding: 2px 7px; }
+      #pricing .hp-title { font-size: 34px; }
+      #pricing .hp-pay { font-size: 12px; padding: 6px 10px; }
+    }
+    @media (min-width: 640px) {
+      #pricing .hp-title { font-size: 52px; }
+      #pricing .hp-card { flex-basis: 400px; }
+    }
+    @media (min-width: 1024px) {
+      #pricing .hp-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; overflow: visible; padding: 0; margin: 0 auto; max-width: 1152px; }
+      #pricing .hp-dots { display: none; }
+    }
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      #pricing .hp-card { padding: 26px 20px 24px; }
+      #pricing .hp-price { font-size: 38px; }
+    }
 
     /* ─── FAQ ─── */
     .faq-list { max-width: 720px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 2px; }
@@ -712,7 +756,6 @@
       h2.sec-title { font-size: 42px; }
       h2.cta-title { font-size: 66px; }
       .hiw-steps { max-width: 760px; margin-left: auto; margin-right: auto; }
-      .pricing-grid { grid-template-columns: 1fr 1fr; }
       .footer-upper { flex-direction: row; justify-content: space-between; text-align: left; }
       .footer-brand-col { align-items: flex-start; }
     }
@@ -725,8 +768,6 @@
       .hero-product-img { width: clamp(360px, 34vw, 460px); height: auto; max-width: 100%; margin: 0; }
       .problem-grid { grid-template-columns: repeat(3, 1fr); }
       .privacy-grid { grid-template-columns: repeat(3, 1fr); }
-      .pricing-grid { grid-template-columns: repeat(4, 1fr); }
-      .price-card.popular { margin-top: -16px; margin-bottom: 16px; }
       .founding-wrap { grid-template-columns: 280px 1fr; }
       .founding-badge { margin: 0; }
     }
@@ -982,9 +1023,9 @@
         "url": "https://www.haarksclinic.com/",
         "publisher": { "@id": "https://www.haarksclinic.com/#organization" },
         "offers": [
-          { "@type": "Offer", "name": "Basic",    "price": "10.00", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Advanced", "price": "21.00", "priceCurrency": "USD" },
-          { "@type": "Offer", "name": "Pro",      "price": "31.00", "priceCurrency": "USD" }
+          { "@type": "Offer", "name": "Basic",    "price": "19.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Advanced", "price": "39.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro",      "price": "59.00", "priceCurrency": "USD" }
         ],
         "audience": { "@type": "Audience", "audienceType": "Medical Professionals" }
       },
@@ -1599,86 +1640,84 @@
 <!-- ══════════════ PRICING ══════════════ -->
 <section class="sec-pad" id="pricing">
   <div class="container">
-    <div class="sec-head fade-up">
-      <span class="sec-eyebrow">Pricing</span>
-      <h2 class="sec-title">One Platform. Four Plans.</h2>
-      <p class="sec-body">All plans include every core Haarks feature. Plans differ only by processing priority, discovery speed, knowledge capacity, and support tier.</p>
+    <div class="hp-head fade-up">
+      <h2 class="hp-title">Pricing Plans</h2>
+      <p class="hp-sub">Choose the perfect tier for your medical practice</p>
     </div>
-    <div class="billing-toggle fade-up">
-      <span class="billing-lbl active" id="lblMonthly">Monthly</span>
-      <button class="toggle-pill" id="billingToggle" role="switch" aria-checked="false" onclick="toggleBilling()">
-        <span class="toggle-thumb"></span>
-      </button>
-      <span class="billing-lbl" id="lblAnnual">Annually <span style="font-size:10px;font-weight:600;color:var(--primary);letter-spacing:0.04em;">15% OFF</span></span>
+    <div class="hp-toggle fade-up" role="group" aria-label="Billing period">
+      <button type="button" class="hp-opt" id="hpMonthly" aria-pressed="true" onclick="setBilling('monthly')">Billed Monthly</button>
+      <button type="button" class="hp-opt" id="hpAnnual" aria-pressed="false" onclick="setBilling('annual')">Billed Annually <span class="hp-save">Save 16%</span></button>
     </div>
-    <!-- Pricing is pre-rendered as static HTML below so plan names and prices are present in the
-         server-delivered source for search engines and AI crawlers. The renderPricing() script
-         re-renders this same content for the monthly/annual toggle; keep the two in sync. -->
-    <div class="pricing-grid fade-up" id="pricingGrid">
-      <div class="price-card">
-        <div class="price-eyebrow">First 50</div>
-        <div class="price-name">Founding Surgeon</div>
-        <div class="price-amount-row"><span class="price-amount">$99</span><span class="price-period">/yr</span></div>
-        <div class="price-desc">Annual only · $99/year for 3 years · Non-refundable</div>
-        <ul class="price-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Complete platform: every feature</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Founding Surgeon badge in-app</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Price fixed for 3 years</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Direct founder channel</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support, always</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
+    <div class="hp-track fade-up" id="hpTrack">
+      <article class="hp-card hp-basic" aria-label="Basic plan">
+        <div class="hp-id">
+          <span class="hp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#0B0B0F" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span>
+          <div><h3 class="hp-name">Basic</h3><p class="hp-desc">Essential AI support for daily practice</p></div>
+        </div>
+        <div class="hp-price-row"><span class="hp-price" data-monthly="$19.00" data-annual="$190.00">$19.00</span><span class="hp-period" data-monthly="/mo" data-annual="/year">/mo</span></div>
+        <p class="hp-renew">Auto-renewing</p>
+        <p class="hp-pay">Payment starts immediately at checkout</p>
+        <hr class="hp-rule">
+        <p class="hp-feat-h">FEATURES / BENEFITS</p>
+        <ul class="hp-feats">
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Personal AI queries</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>25 questions per day</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>10 documents per month</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Voice case logging</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Case management</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Knowledge Vault</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Conversation memory</span></li>
         </ul>
-        <button class="btn price-btn-ghost price-btn" onclick="openPlanDetail('founding')">More Information</button>
-      </div>
-      <div class="price-card">
-        <div class="price-eyebrow"></div>
-        <div class="price-name">Basic</div>
-        <div class="price-amount-row"><span class="price-amount">$10</span><span class="price-period">/mo</span></div>
-        <div class="price-desc">Essential features for building your knowledge layer.</div>
-        <ul class="price-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Haarks AI: personal queries</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Voice case logging</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Case management</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Knowledge Vault</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Standard processing priority</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
+        <div class="hp-included">Included</div>
+      </article>
+      <article class="hp-card hp-advanced" aria-label="Advanced plan">
+        <span class="hp-badge">Recommended</span>
+        <div class="hp-id">
+          <span class="hp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#7FD8FF" d="M6.5 4h11l4 5.2L12 20.5 2.5 9.2z"/><path fill="#BDEBFF" d="M6.5 4h11l-2.2 5.2H8.7z"/><path fill="#3FB8F0" d="M8.7 9.2h6.6L12 20.5z"/></svg></span>
+          <div><h3 class="hp-name">Advanced</h3><p class="hp-desc">For active surgeons &amp; surgical teams</p></div>
+        </div>
+        <div class="hp-price-row"><span class="hp-price" data-monthly="$39.00" data-annual="$390.00">$39.00</span><span class="hp-period" data-monthly="/mo" data-annual="/year">/mo</span></div>
+        <p class="hp-renew">Auto-renewing</p>
+        <p class="hp-pay">Payment starts immediately at checkout</p>
+        <hr class="hp-rule">
+        <p class="hp-feat-h">FEATURES / BENEFITS</p>
+        <ul class="hp-feats">
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Basic benefits</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>60 questions per day</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>2 premium deep answers per day</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Deeper retrieval</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Extended memory</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>30 documents per month</span></li>
         </ul>
-        <button class="btn price-btn-ghost price-btn" onclick="openPlanDetail('basic')">More Information</button>
-      </div>
-      <div class="price-card popular">
-        <span class="popular-badge">Most Popular</span>
-        <div class="price-eyebrow">⭐</div>
-        <div class="price-name">Advanced</div>
-        <div class="price-amount-row"><span class="price-amount">$21</span><span class="price-period">/mo</span></div>
-        <div class="price-desc">Deeper retrieval and faster knowledge discovery.</div>
-        <ul class="price-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Basic</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Faster AI responses</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Deeper knowledge retrieval</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Extended knowledge memory</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Priority processing</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
+        <div class="hp-included">Included</div>
+      </article>
+      <article class="hp-card hp-pro" aria-label="Pro plan">
+        <div class="hp-id">
+          <span class="hp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E5E7EB" d="M12 2.5l8 3v6.2c0 4.9-3.4 8.6-8 9.8-4.6-1.2-8-4.9-8-9.8V5.5z"/><path fill="#E0413A" d="M12 4.6l5.8 2.2v4.9c0 3.7-2.4 6.6-5.8 7.7-3.4-1.1-5.8-4-5.8-7.7V6.8z"/><path fill="#fff" d="M11 7h2v9.5h-2z"/></svg></span>
+          <div><h3 class="hp-name">Pro</h3><p class="hp-desc">Complete enterprise workflow solution</p></div>
+        </div>
+        <div class="hp-price-row"><span class="hp-price" data-monthly="$59.00" data-annual="$590.00">$59.00</span><span class="hp-period" data-monthly="/mo" data-annual="/year">/mo</span></div>
+        <p class="hp-renew">Auto-renewing</p>
+        <p class="hp-pay">Payment starts immediately at checkout</p>
+        <hr class="hp-rule">
+        <p class="hp-feat-h">FEATURES / BENEFITS</p>
+        <ul class="hp-feats">
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Advanced benefits</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>100 questions per day</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>4 premium deep answers per day</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Full retrieval</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Unlimited documents (fair use)</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Longest conversation memory</span></li>
         </ul>
-        <button class="btn btn-primary price-btn" onclick="openPlanDetail('advanced')">More Information</button>
-      </div>
-      <div class="price-card">
-        <div class="price-eyebrow"></div>
-        <div class="price-name">Pro</div>
-        <div class="price-amount-row"><span class="price-amount">$31</span><span class="price-period">/mo</span></div>
-        <div class="price-desc">Priority-tier processing and full knowledge retrieval.</div>
-        <ul class="price-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Everything in Advanced</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Maximum AI response speed</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Full knowledge retrieval</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Dedicated support line</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Early feature access</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
-        </ul>
-        <button class="btn price-btn-ghost price-btn" onclick="openPlanDetail('pro')">More Information</button>
-      </div>
+        <div class="hp-included">Included</div>
+      </article>
     </div>
-    <p class="pricing-trial-note">14-day free trial</p>
-    <p class="pricing-footer">All prices in USD&ensp;·&ensp;7-day full refund on first payment only&ensp;·&ensp;7-day grace period after expiry&ensp;·&ensp;Data retained 90 days post-cancellation, then permanently deleted</p>
+    <div class="hp-dots" id="hpDots">
+      <button type="button" class="hp-dot" aria-label="Show Basic plan" aria-current="true"></button>
+      <button type="button" class="hp-dot" aria-label="Show Advanced plan" aria-current="false"></button>
+      <button type="button" class="hp-dot" aria-label="Show Pro plan" aria-current="false"></button>
+    </div>
+    <p class="hp-note">Payment starts immediately. Auto-renewing plans renew until cancelled. Prepaid plans do not renew automatically. Manage your subscription in your store account. Refund requests follow the store’s policies.</p>
   </div>
 </section>
 
@@ -1860,67 +1899,29 @@
   }
 
   /* ─── PRICING ─── */
-  const plans = [
-    {
-      id: 'founding', eyebrow: 'First 50', name: 'Founding Surgeon',
-      monthly: null, annual: '$99',
-      desc: 'Annual only · $99/year for 3 years · Non-refundable',
-      popular: false,
-      features: ['Complete platform: every feature', 'Founding Surgeon badge in-app', 'Price fixed for 3 years', 'Direct founder channel', 'Priority support, always', 'Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.']
-    },
-    {
-      id: 'basic', eyebrow: '', name: 'Basic',
-      monthly: '$10', annual: '$102',
-      desc: 'Essential features for building your knowledge layer.',
-      popular: false,
-      features: ['Haarks AI: personal queries', 'Voice case logging', 'Case management', 'Knowledge Vault', 'Standard processing priority', 'Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.']
-    },
-    {
-      id: 'advanced', eyebrow: '⭐', name: 'Advanced',
-      monthly: '$21', annual: '$214',
-      desc: 'Deeper retrieval and faster knowledge discovery.',
-      popular: true,
-      features: ['Everything in Basic', 'Faster AI responses', 'Deeper knowledge retrieval', 'Extended knowledge memory', 'Priority processing', 'Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.']
-    },
-    {
-      id: 'pro', eyebrow: '', name: 'Pro',
-      monthly: '$31', annual: '$316',
-      desc: 'Priority-tier processing and full knowledge retrieval.',
-      popular: false,
-      features: ['Everything in Advanced', 'Maximum AI response speed', 'Full knowledge retrieval', 'Dedicated support line', 'Early feature access', 'Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.']
-    }
-  ];
-
   let billing = 'monthly';
-  const checkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
 
-  function renderPricing() {
-    document.getElementById('pricingGrid').innerHTML = plans.map(p => {
-      const isAnnual = billing === 'annual' || p.id === 'founding';
-      const price = isAnnual ? p.annual : (p.monthly || p.annual);
-      const period = (p.id === 'founding') ? '/yr' : (isAnnual ? '/yr' : '/mo');
-      return '<div class="price-card '+(p.popular ? 'popular' : '')+'">'
-        +(p.popular ? '<span class="popular-badge">Most Popular</span>' : '')
-        +'<div class="price-eyebrow">'+p.eyebrow+'</div>'
-        +'<div class="price-name">'+p.name+'</div>'
-        +'<div class="price-amount-row"><span class="price-amount">'+price+'</span><span class="price-period">'+period+'</span></div>'
-        +'<div class="price-desc">'+p.desc+'</div>'
-        +'<ul class="price-features">'+p.features.map(f => '<li>'+checkIcon+'<span>'+f+'</span></li>').join('')+'</ul>'
-        +'<button class="btn '+(p.popular ? 'btn-primary' : 'price-btn-ghost')+' price-btn" onclick="openPlanDetail(\''+p.id+'\')">More Information</button>'
-        +'</div>';
-    }).join('');
+  function setBilling(mode) {
+    billing = mode;
+    document.getElementById('hpMonthly').setAttribute('aria-pressed', mode === 'monthly');
+    document.getElementById('hpAnnual').setAttribute('aria-pressed', mode === 'annual');
+    document.querySelectorAll('#pricing [data-monthly]').forEach(el => { el.textContent = el.dataset[mode]; });
   }
 
-  function toggleBilling() {
-    billing = billing === 'annual' ? 'monthly' : 'annual';
-    const t = document.getElementById('billingToggle');
-    t.classList.toggle('on', billing === 'annual');
-    t.setAttribute('aria-checked', billing === 'annual');
-    document.getElementById('lblMonthly').classList.toggle('active', billing === 'monthly');
-    document.getElementById('lblAnnual').classList.toggle('active', billing === 'annual');
-    renderPricing();
-  }
-  renderPricing();
+  (function () {
+    const track = document.getElementById('hpTrack');
+    const cards = track.querySelectorAll('.hp-card');
+    const dots = document.querySelectorAll('#hpDots .hp-dot');
+    dots.forEach((d, i) => d.addEventListener('click', () => {
+      track.scrollTo({ left: cards[i].offsetLeft - (track.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
+    }));
+    track.addEventListener('scroll', () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let idx = 0, best = Infinity;
+      cards.forEach((c, i) => { const dist = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dist < best) { best = dist; idx = i; } });
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === idx));
+    }, { passive: true });
+  })();
 
 
   /* ─── PLAN DETAIL ─── */
