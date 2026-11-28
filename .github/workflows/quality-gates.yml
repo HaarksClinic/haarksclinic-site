@@ -1,0 +1,59 @@
+name: Quality gates
+
+# Runs on pull requests only. Does not deploy and uses no secrets.
+# 1) release_gate.py: business invariants (pricing, legal markers, advisory panel), exposure, size budgets.
+# 2) visual_diff.mjs: renders the PR base and head in the same browser and fails on pixel changes.
+#    Intentional visual changes: review the uploaded diff images, then merge with the check acknowledged.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: head
+          persist-credentials: false
+
+      - name: Checkout base
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha || 'main' }}
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+
+      - name: Release gate
+        working-directory: head
+        run: python3 .github/scripts/release_gate.py
+
+      - name: Visual regression (base vs head)
+        env:
+          CHROME: google-chrome
+        run: node head/.github/scripts/visual_diff.mjs base head visual-diff
+
+      - name: Upload visual diffs
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: visual-diff
+          path: |
+            visual-diff/*.png
+          retention-days: 7
+          if-no-files-found: ignore
