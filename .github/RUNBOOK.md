@@ -1,0 +1,26 @@
+# Haarks Clinic website — release & recovery runbook
+
+Static HTML site in `HaarksClinic/haarksclinic-site`, served by **GitHub Pages** behind **Cloudflare** at https://www.haarksclinic.com (`haarksclinic.com` 301-redirects to www).
+
+## Release
+1. Branch from `main`, change, open a PR. The **Quality gates** check runs: `release_gate.py` (pricing, legal markers, advisory panel, exposure, size budgets) and `visual_diff.mjs` (base vs head screenshots). Download the `visual-diff` artifact for any failure.
+2. Merge the PR. The **Deploy to GitHub Pages** workflow (`pages.yml`) publishes the merged commit; the Pages deployment is identified by that commit SHA.
+3. If the deploy step fails with *"Fetching artifact metadata failed"* / *"No artifacts named github-pages"*, it is a transient GitHub error: re-run the same run (`gh run rerun <run-id>`).
+4. Verify live pages (see "Checking live" below).
+
+The daily **Update surgical evidence** workflow commits `intelligence/evidence.json` and dispatches the Pages deploy itself.
+
+## Roll back
+Revert the merge commit in a PR (`gh pr revert <number>` or `git revert -m 1 <merge-sha>`), merge it, and let Pages redeploy. Do not force-push `main`. Every deployed state corresponds to a commit on `main`, so any earlier state can be restored this way.
+
+## Checking live
+- Browsers may keep a page for up to **10 minutes** (`Cache-Control: max-age=600` from GitHub Pages). Cloudflare does not cache the HTML (`cf-cache-status: DYNAMIC`).
+- Cloudflare **Email Obfuscation** rewrites email addresses in served HTML (`/cdn-cgi/l/email-protection`), so live HTML is never byte-identical to the repo; compare after decoding.
+- `haarksclinic-site.vercel.app` is a separate copy built from `main` by an existing Vercel integration. It is not on the domain; its pages declare www canonicals.
+
+## Accounts
+The machine's active `gh` account belongs to another project. Use the HaarksClinic account per command only:
+`GH_TOKEN=$(gh auth token --user HaarksClinic) gh ...`. Do not run `gh auth switch`.
+
+## Refreshing size budgets
+After an intentional change in page weight: `python3 .github/scripts/release_gate.py --measure`, then update `.github/perf-budgets.json` (measured + ~15%).

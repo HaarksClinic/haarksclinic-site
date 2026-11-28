@@ -1,0 +1,41 @@
+{
+  "_about": "Static size budgets enforced by .github/scripts/release_gate.py. Values = re-measured on the optimization release (self-hosted fonts now counted as local bytes; previously third-party) 2026-11-29 + ~15% headroom, rounded. eager_bytes: HTML + local CSS/JS/images not marked loading=lazy. total_bytes: all of those plus lazy images. requests: local + third-party script/style/image references. Byte counts are an upper bound (both <picture> sources and fallbacks are counted). Refresh after an intentional change with: python3 .github/scripts/release_gate.py --measure",
+  "pages": {
+    "index.html": {
+      "eager_bytes": 1704500,
+      "total_bytes": 2985500,
+      "requests": 12,
+      "third_party": 0
+    },
+    "privacy.html": {
+      "eager_bytes": 151500,
+      "total_bytes": 151500,
+      "requests": 9,
+      "third_party": 0
+    },
+    "terms.html": {
+      "eager_bytes": 147000,
+      "total_bytes": 147000,
+      "requests": 9,
+      "third_party": 0
+    },
+    "account-deletion.html": {
+      "eager_bytes": 139000,
+      "total_bytes": 139000,
+      "requests": 9,
+      "third_party": 0
+    },
+    "disclaimer.html": {
+      "eager_bytes": 140500,
+      "total_bytes": 140500,
+      "requests": 9,
+      "third_party": 0
+    },
+    "advisory-panel/index.html": {
+      "eager_bytes": 241500,
+      "total_bytes": 368000,
+      "requests": 9,
+      "third_party": 0
+    }
+  }
+}
