@@ -613,26 +613,24 @@
       #pricing .hp-price { font-size: 38px; }
     }
 
-    .price-card {
-      padding: 32px; border-radius: var(--radius-xl); background: var(--surface-b);
-      border: 1px solid var(--border); position: relative; display: flex; flex-direction: column;
-      transition: border-color 0.25s ease;
+    #pricing .hp-founding { margin: 28px auto 0; padding: 0 8px; max-width: 416px; }
+    #pricing .hp-founder {
+      --hp-c: #E8C77A; --hp-tint: rgba(232,199,122,0.14);
+      border-color: transparent;
+      background: linear-gradient(#0C1018, #0C1018) padding-box,
+                  linear-gradient(135deg, #F7E7B4 0%, #C9A04E 40%, #F7E7B4 70%, #B8862F 100%) border-box;
+      box-shadow: 0 0 36px rgba(232,199,122,0.14);
     }
-    .price-card:hover { border-color: rgba(10,132,255,0.22); }
-    .price-eyebrow { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin-bottom: 8px; min-height: 14px; }
-    .price-name { font-size: 20px; font-weight: 600; letter-spacing: -0.025em; margin-bottom: 4px; }
-    .price-amount-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
-    .price-amount { font-size: 28px; font-weight: 600; letter-spacing: -0.025em; }
-    .price-period { font-size: 13px; color: var(--muted); }
-    .price-desc { font-size: 13px; color: var(--muted); line-height: 1.5; min-height: 36px; margin-bottom: 20px; font-weight: 300; }
-    .price-features { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; flex-grow: 1; }
-    .price-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--muted); }
-    .price-features svg { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; }
-    .price-card:not(.popular) .price-features svg { color: var(--border); }
-    .price-btn { width: 100%; height: 42px; font-size: 14px; border-radius: var(--radius-md); }
-    .price-btn-ghost { border: 1px solid var(--border); color: #fff; background: transparent; }
-    .price-btn-ghost:hover { background: var(--surface-c); }
-    .hp-founding { max-width: 360px; margin: 40px auto 0; }
+    #pricing .hp-founder .hp-check svg { stroke: #1A1406; }
+    #pricing .hp-founder .hp-feats li { align-items: flex-start; }
+    #pricing .hp-more {
+      width: 100%; height: 50px; border-radius: 9999px; background: var(--hp-c); color: #1A1406;
+      font-size: 17px; font-weight: 600; transition: filter 0.2s;
+    }
+    #pricing .hp-more:hover { filter: brightness(1.08); }
+    @media (min-width: 1024px) {
+      #pricing .hp-founding { padding: 0; max-width: calc((min(1152px, 100%) - 40px) / 3); }
+    }
 
     /* ─── FAQ ─── */
     .faq-list { max-width: 720px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 2px; }
@@ -1736,21 +1734,26 @@
       <button type="button" class="hp-dot" aria-label="Show Pro plan" aria-current="false"></button>
     </div>
     <div class="hp-founding">
-      <div class="price-card">
-        <div class="price-eyebrow">First 50</div>
-        <div class="price-name">Founding Surgeon</div>
-        <div class="price-amount-row"><span class="price-amount">$299</span><span class="price-period">/yr</span></div>
-        <div class="price-desc">Annual only · $299/year for 3 years · Non-refundable</div>
-        <ul class="price-features">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Complete platform: every feature</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Founding Surgeon badge in-app</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Price fixed for 3 years</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Direct founder channel</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Priority support, always</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
+      <article class="hp-card hp-founder" aria-label="Founding Surgeon plan">
+        <span class="hp-badge">First 50</span>
+        <div class="hp-id">
+          <span class="hp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#E8C77A" d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19.3 18H4.7z"/><path fill="#F7E7B4" d="M4.7 19.5h14.6V21H4.7z"/><circle cx="12" cy="4.2" r="1.4" fill="#F7E7B4"/><circle cx="3" cy="8" r="1.2" fill="#F7E7B4"/><circle cx="21" cy="8" r="1.2" fill="#F7E7B4"/></svg></span>
+          <div><h3 class="hp-name">Founding Surgeon</h3></div>
+        </div>
+        <div class="hp-price-row"><span class="hp-price">$299</span><span class="hp-period">/yr</span></div>
+        <p class="hp-renew">Annual only · $299/year for 3 years · Non-refundable</p>
+        <hr class="hp-rule">
+        <p class="hp-feat-h">FEATURES / BENEFITS</p>
+        <ul class="hp-feats">
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Complete platform: every feature</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Founding Surgeon badge in-app</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Price fixed for 3 years</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Direct founder channel</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Priority support, always</span></li>
+          <li><span class="hp-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span>Access to GEAR: A place to buy all surgical equipment, with special discounts for Haarks subscribers.</span></li>
         </ul>
-        <button class="btn price-btn-ghost price-btn" onclick="openPlanDetail('founding')">More Information</button>
-      </div>
+        <button type="button" class="hp-more" onclick="openPlanDetail('founding')">More Information</button>
+      </article>
     </div>
     <p class="hp-note">Payment starts immediately. Auto-renewing plans renew until cancelled. Prepaid plans do not renew automatically. Manage your subscription in your store account. Refund requests follow the store’s policies.</p>
   </div>
