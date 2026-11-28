@@ -36,7 +36,7 @@ def member_card(m):
     return (f'      <article class="ap-card" id="{esc(m["id"])}">\n'
             f'        <div class="ap-photo">{photo}</div>\n'
             f'        <div class="ap-body">\n'
-            f'          <h3 class="ap-name">{esc(m["name"])}</h3>\n'
+            f'          <h2 class="ap-name">{esc(m["name"])}</h2>\n'
             f'          <p class="ap-qual">{esc(m["qualifications"])}</p>\n'
             f'          <dl class="ap-meta">{dl}</dl>\n'
             f'        </div>\n'

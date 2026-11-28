@@ -1,0 +1,413 @@
+{
+  "_comment": "Single source of truth for site identity, pricing and per-page metadata. After editing, run: python3 scripts/build_site_meta.py (then python3 scripts/site_check.py). Advisory panel members live in advisory-panel/panel.json.",
+  "baseUrl": "https://www.haarksclinic.com",
+  "organization": {
+    "name": "Haarks International OPC Private Limited",
+    "legalName": "Haarks International OPC Private Limited",
+    "brand": "Haarks Clinic",
+    "alternateName": [
+      "Haarks Clinic",
+      "Haarks AI"
+    ],
+    "url": "https://www.haarksclinic.com/",
+    "logo": {
+      "url": "https://www.haarksclinic.com/apple-touch-icon.png",
+      "width": 180,
+      "height": 180
+    },
+    "description": "A private AI platform for surgeons, built around each surgeon's own clinical knowledge and context. Log cases, build a private knowledge vault, and work with your own clinical experience.",
+    "foundingDate": "2025",
+    "address": {
+      "addressLocality": "Bengaluru",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "email": "support@haarksclinic.com",
+    "sameAs": [
+      "https://www.linkedin.com/company/haarks-clinic/",
+      "https://www.instagram.com/haarksclinic/",
+      "https://x.com/haarksclinic"
+    ]
+  },
+  "website": {
+    "name": "Haarks Clinic",
+    "description": "Private AI knowledge platform for surgeons, built around your own cases, protocols, and clinical context, with answers grounded in your own surgical knowledge."
+  },
+  "app": {
+    "name": "Haarks Clinic",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "MedicalApplication",
+    "operatingSystem": "iOS, Android",
+    "description": "Private AI platform for surgeons, built around your own clinical knowledge and context. Log cases in 60 seconds, connect your knowledge vault, and work with your own clinical experience.",
+    "audience": "Medical Professionals",
+    "stores": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=com.haarks.clinic",
+      "appStore": null
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "plans": [
+      {
+        "id": "basic",
+        "name": "Basic",
+        "monthly": "19.00",
+        "annual": "190.00"
+      },
+      {
+        "id": "advanced",
+        "name": "Advanced",
+        "monthly": "39.00",
+        "annual": "390.00"
+      },
+      {
+        "id": "pro",
+        "name": "Pro",
+        "monthly": "59.00",
+        "annual": "590.00"
+      }
+    ],
+    "founding": {
+      "id": "founding",
+      "name": "Founding Surgeon",
+      "annual": "299.00",
+      "description": "First 50. Annual only · $299/year for 3 years · Non-refundable"
+    }
+  },
+  "social": {
+    "image": "https://www.haarksclinic.com/og.png",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "Haarks Clinic, Personal AI for Surgeons",
+    "siteName": "Haarks Clinic",
+    "locale": "en_IN",
+    "twitterCard": "summary_large_image"
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "title": "Haarks Clinic | Haarks AI, Private AI for Surgeons",
+      "description": "Haarks AI is a private AI for surgeons, built around your own cases, protocols, and clinical experience. Log cases, build your private vault, and ask your own knowledge, with sources.",
+      "ogTitle": "Haarks Clinic | Haarks AI, Private AI for Surgeons",
+      "ogDescription": "Haarks AI is a private AI for surgeons, built around your own cases, protocols, and clinical experience. Log cases, build your private vault, and ask your own knowledge, with sources.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [],
+      "includeApp": true,
+      "faq": true
+    },
+    {
+      "file": "specialties/index.html",
+      "path": "/specialties/",
+      "title": "Surgical Specialties | Haarks Clinic — Private AI for Surgeons",
+      "description": "How Haarks works across surgical specialties. One private AI that retrieves from your own cases, protocols, and notes, with a realistic example query for each specialty.",
+      "ogTitle": "Surgical Specialties | Haarks Clinic",
+      "ogDescription": "One private AI that retrieves from your own cases, protocols, and notes, across surgical specialties.",
+      "ogType": "website",
+      "pageType": "CollectionPage",
+      "breadcrumb": [
+        {
+          "name": "Specialties",
+          "path": "/specialties/"
+        }
+      ]
+    },
+    {
+      "file": "specialties/orthopaedics.html",
+      "path": "/specialties/orthopaedics",
+      "title": "Haarks for Orthopaedic Surgeons | Private AI for Your Own Cases",
+      "description": "Haarks is a private AI for orthopaedic surgeons that retrieves from your own cases, implants, and protocols, with sources. Recall your approach, constructs, and documented outcomes.",
+      "ogTitle": "Haarks for Orthopaedic Surgeons",
+      "ogDescription": "Private AI that retrieves from your own orthopaedic cases, implants, and protocols, with sources.",
+      "ogType": "article",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Specialties",
+          "path": "/specialties/"
+        },
+        {
+          "name": "Orthopaedics",
+          "path": "/specialties/orthopaedics"
+        }
+      ],
+      "faq": true
+    },
+    {
+      "file": "specialties/general-surgery.html",
+      "path": "/specialties/general-surgery",
+      "title": "Haarks for General Surgeons | Private AI for Your Own Cases",
+      "description": "Haarks is a private AI for general surgeons that retrieves from your own cases, operative notes, and protocols, with sources. Recall your approach, findings, and documented outcomes.",
+      "ogTitle": "Haarks for General Surgeons",
+      "ogDescription": "Private AI that retrieves from your own general-surgery cases, operative notes, and protocols, with sources.",
+      "ogType": "article",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Specialties",
+          "path": "/specialties/"
+        },
+        {
+          "name": "General Surgery",
+          "path": "/specialties/general-surgery"
+        }
+      ],
+      "faq": true
+    },
+    {
+      "file": "use-cases/index.html",
+      "path": "/use-cases/",
+      "title": "Use Cases | Haarks Clinic — Private AI for Surgeons",
+      "description": "How surgeons use Haarks: case recall, protocol retrieval, and implant traceability. Each use case retrieves from your own documented knowledge, with sources.",
+      "ogTitle": "Use Cases | Haarks Clinic",
+      "ogDescription": "How surgeons use Haarks to retrieve from their own documented knowledge, with sources.",
+      "ogType": "website",
+      "pageType": "CollectionPage",
+      "breadcrumb": [
+        {
+          "name": "Use Cases",
+          "path": "/use-cases/"
+        }
+      ]
+    },
+    {
+      "file": "use-cases/case-recall.html",
+      "path": "/use-cases/case-recall",
+      "title": "Case Recall | Haarks Clinic — Retrieve Your Own Surgical Cases",
+      "description": "Case recall with Haarks: ask what you did in your own previous surgical cases and see the records behind the answer. Private retrieval from your documented knowledge, with sources.",
+      "ogTitle": "Case Recall | Haarks Clinic",
+      "ogDescription": "Ask what you did in your own previous cases and see the records behind the answer.",
+      "ogType": "article",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Use Cases",
+          "path": "/use-cases/"
+        },
+        {
+          "name": "Case Recall",
+          "path": "/use-cases/case-recall"
+        }
+      ]
+    },
+    {
+      "file": "use-cases/protocol-retrieval.html",
+      "path": "/use-cases/protocol-retrieval",
+      "title": "Protocol Retrieval | Haarks Clinic — Find Your Own Protocols",
+      "description": "Protocol retrieval with Haarks: find the protocol, technique, or guideline you have saved, without digging through drives. Private retrieval from your own documents, with sources.",
+      "ogTitle": "Protocol Retrieval | Haarks Clinic",
+      "ogDescription": "Find the protocol or technique you have saved, without digging through drives.",
+      "ogType": "article",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Use Cases",
+          "path": "/use-cases/"
+        },
+        {
+          "name": "Protocol Retrieval",
+          "path": "/use-cases/protocol-retrieval"
+        }
+      ]
+    },
+    {
+      "file": "use-cases/implant-traceability.html",
+      "path": "/use-cases/implant-traceability",
+      "title": "Implant Traceability | Haarks Clinic — Recall Your Own Implants",
+      "description": "Implant traceability with Haarks: recall which implants and materials you used, as recorded in your own cases, with links to the source records.",
+      "ogTitle": "Implant Traceability | Haarks Clinic",
+      "ogDescription": "Recall which implants and materials you used, as recorded in your own cases.",
+      "ogType": "article",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Use Cases",
+          "path": "/use-cases/"
+        },
+        {
+          "name": "Implant Traceability",
+          "path": "/use-cases/implant-traceability"
+        }
+      ]
+    },
+    {
+      "file": "intelligence/index.html",
+      "path": "/intelligence/",
+      "title": "Haarks Intelligence | Surgical & Medical Technology, Source-Grounded",
+      "description": "Haarks Intelligence: a curated, source-grounded view of what's changing across medical AI, surgical robotics, and medical technology, plus Surgical Evidence, recent surgical research from PubMed. Ask across the public intelligence and evidence. Every item links to its original source.",
+      "ogTitle": "Haarks Intelligence",
+      "ogDescription": "A curated, source-grounded view of what's changing across surgery, medical AI, and surgical technology.",
+      "ogType": "website",
+      "pageType": "CollectionPage",
+      "breadcrumb": [
+        {
+          "name": "Intelligence",
+          "path": "/intelligence/"
+        }
+      ]
+    },
+    {
+      "file": "about/index.html",
+      "path": "/about/",
+      "title": "About Haarks | Private AI for Surgery",
+      "description": "Why Haarks exists: to turn a surgeon's own accumulated cases, protocols and sources into private intelligence they can actually use. Built around the surgeon, with sources.",
+      "ogTitle": "About Haarks | Private AI for Surgery",
+      "ogDescription": "Surgery has never been short of knowledge. It has been short of memory. Why Haarks is building private intelligence for surgery.",
+      "ogType": "website",
+      "pageType": "AboutPage",
+      "breadcrumb": [
+        {
+          "name": "About Haarks",
+          "path": "/about/"
+        }
+      ]
+    },
+    {
+      "file": "advisory-panel/index.html",
+      "path": "/advisory-panel/",
+      "title": "Clinical Advisory & Product Development Panel | Haarks Clinic",
+      "description": "Medical professionals contributing practical insights on documentation workflows, usability and the continued development of Haarks Clinic.",
+      "ogTitle": "Clinical Advisory & Product Development Panel | Haarks Clinic",
+      "ogDescription": "Medical Expertise. Purposeful Innovation.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Advisory Panel",
+          "path": "/advisory-panel/"
+        }
+      ]
+    },
+    {
+      "file": "resources/index.html",
+      "path": "/resources/",
+      "title": "Resources & Insights | Haarks Clinic",
+      "description": "Resources from Haarks Clinic: case studies, research notes, clinical-knowledge pieces, and product notes. We publish only genuine material as it becomes available.",
+      "ogTitle": "Resources & Insights | Haarks Clinic",
+      "ogDescription": "Case studies, research notes, and product notes from Haarks Clinic.",
+      "ogType": "website",
+      "pageType": "CollectionPage",
+      "breadcrumb": [
+        {
+          "name": "Resources",
+          "path": "/resources/"
+        }
+      ]
+    },
+    {
+      "file": "privacy.html",
+      "path": "/privacy",
+      "title": "Privacy Policy | Haarks Clinic",
+      "description": "Privacy Policy for Haarks Clinic, the personal AI knowledge platform for surgeons.",
+      "ogTitle": "Privacy Policy | Haarks Clinic",
+      "ogDescription": "Privacy Policy for Haarks Clinic, the personal AI knowledge platform for surgeons.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Privacy Policy",
+          "path": "/privacy"
+        }
+      ]
+    },
+    {
+      "file": "terms.html",
+      "path": "/terms",
+      "title": "Terms of Service | Haarks Clinic",
+      "description": "Terms of Service for Haarks Clinic, the personal AI knowledge platform for surgeons.",
+      "ogTitle": "Terms of Service | Haarks Clinic",
+      "ogDescription": "Terms of Service for Haarks Clinic, the personal AI knowledge platform for surgeons.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Terms of Service",
+          "path": "/terms"
+        }
+      ]
+    },
+    {
+      "file": "disclaimer.html",
+      "path": "/disclaimer",
+      "title": "Medical Disclaimer | Haarks Clinic",
+      "description": "Medical Disclaimer for Haarks Clinic. Haarks Clinic is a knowledge-management tool and not a medical device or clinical decision-support system.",
+      "ogTitle": "Medical Disclaimer | Haarks Clinic",
+      "ogDescription": "Medical Disclaimer for Haarks Clinic. Haarks Clinic is a knowledge-management tool and not a medical device or clinical decision-support system.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Medical Disclaimer",
+          "path": "/disclaimer"
+        }
+      ]
+    },
+    {
+      "file": "account-deletion.html",
+      "path": "/account-deletion",
+      "title": "Account & Data Deletion | Haarks Clinic",
+      "description": "How to delete your Haarks Clinic account and associated data.",
+      "ogTitle": "Account & Data Deletion | Haarks Clinic",
+      "ogDescription": "How to delete your Haarks Clinic account and associated data.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Account & Data Deletion",
+          "path": "/account-deletion"
+        }
+      ]
+    },
+    {
+      "file": "download.html",
+      "path": "/download",
+      "title": "Haarks Clinic | Get the App",
+      "description": "Haarks Clinic is the private AI built exclusively for surgeons, case logging, AI knowledge vault, voice dictation and surgical intelligence. Coming soon to iOS and Android.",
+      "ogTitle": "Haarks Clinic | Get the App",
+      "ogDescription": "The private AI built exclusively for surgeons. Case logging, AI knowledge vault, voice dictation and surgical intelligence. Coming soon to iOS and Android.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Download",
+          "path": "/download"
+        }
+      ],
+      "includeApp": true
+    },
+    {
+      "file": "hospitals.html",
+      "path": "/hospitals",
+      "title": "Haarks for Hospitals | A Private Intelligence Layer for Surgical Teams",
+      "description": "Haarks is building an intelligence layer for hospitals, organizing protocols, SOPs, and institutional knowledge so authorized surgical teams can work with it. The long-term direction: hospital-wide intelligence.",
+      "ogTitle": "Haarks for Hospitals | A Private Intelligence Layer for Surgical Teams",
+      "ogDescription": "Haarks is building an intelligence layer for hospitals, organizing protocols, SOPs, and institutional knowledge so authorized surgical teams can work with it. The long-term direction: hospital-wide intelligence.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "For Hospitals",
+          "path": "/hospitals"
+        }
+      ],
+      "faq": true
+    },
+    {
+      "file": "hospital-network/index.html",
+      "path": "/hospital-network/",
+      "title": "Haarks Hospital Network | Surgical Ecosystem",
+      "description": "Discover hospitals and healthcare organizations connected to the Haarks surgical ecosystem. A verified partner network for surgeons, in the making.",
+      "ogTitle": "Haarks Hospital Network | Surgical Ecosystem",
+      "ogDescription": "Discover hospitals and healthcare organizations connected to the Haarks surgical ecosystem.",
+      "ogType": "website",
+      "pageType": "CollectionPage",
+      "breadcrumb": [
+        {
+          "name": "Hospital Network",
+          "path": "/hospital-network/"
+        }
+      ]
+    }
+  ]
+}
