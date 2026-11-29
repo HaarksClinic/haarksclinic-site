@@ -29,7 +29,8 @@ jobs:
 
       - name: Stage public site (exclude internal build scripts and data)
         run: |
-          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts/' --exclude='data/' --exclude='*.py' ./ "$RUNNER_TEMP/site/"
+          rsync -a --exclude='.git' --exclude='.github' --exclude='scripts/' --exclude='data/' --exclude='*.py' --exclude='.gitignore' --exclude='vercel.json' ./ "$RUNNER_TEMP/site/"
+          python3 .github/scripts/publish_clean.py "$RUNNER_TEMP/site"
           test -f "$RUNNER_TEMP/site/index.html" && test -f "$RUNNER_TEMP/site/CNAME"
 
       - name: Upload site
