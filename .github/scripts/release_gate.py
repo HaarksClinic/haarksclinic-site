@@ -25,7 +25,9 @@ published = [f for f in tracked if not f.startswith(".github/")]
 pages = [f for f in published if f.endswith(".html")]
 
 # 1. Required pages
-REQUIRED = ["index.html", "privacy.html", "terms.html", "account-deletion.html", "disclaimer.html", "advisory-panel/index.html"]
+REQUIRED = ["index.html", "features/index.html", "how-it-works/index.html", "privacy-security/index.html",
+            "pricing/index.html", "founding-surgeon/index.html", "faq/index.html", "contact/index.html",
+            "privacy.html", "terms.html", "account-deletion.html", "disclaimer.html", "advisory-panel/index.html"]
 for p in REQUIRED:
     s = read(p)
     if not s or len(text(s)) < 200:
@@ -43,8 +45,8 @@ for p in ["privacy.html", "terms.html", "account-deletion.html"]:
     if "Haarks International OPC Private Limited" not in (read(p) or ""):
         fail(f"{p}: registered company name missing")
 
-# 3. Pricing invariants (index.html)
-idx = read("index.html") or ""
+# 3. Pricing invariants (/pricing/ and /founding-surgeon/)
+idx = read("pricing/index.html") or ""
 pairs = set()
 for tag in re.findall(r"<[^>]*data-monthly=[^>]*>", idx):
     m, a = re.search(r'data-monthly="([^"]*)"', tag), re.search(r'data-annual="([^"]*)"', tag)
@@ -52,21 +54,25 @@ for tag in re.findall(r"<[^>]*data-monthly=[^>]*>", idx):
         pairs.add((m.group(1), a.group(1)))
 for want in [("$19.00", "$190.00"), ("$39.00", "$390.00"), ("$59.00", "$590.00")]:
     if want not in pairs:
-        fail(f"index.html: plan price pair {want[0]}/{want[1]} missing")
-fs = re.search(r'<article[^>]*hp-founder[^>]*>(.*?)</article>', idx, re.S)
+        fail(f"pricing/index.html: plan price pair {want[0]}/{want[1]} missing")
+fsp = read("founding-surgeon/index.html") or ""
+fs = re.search(r'<article[^>]*hp-founder[^>]*>(.*?)</article>', fsp, re.S)
 if not fs:
-    fail("index.html: Founding Surgeon card missing")
+    fail("founding-surgeon/index.html: Founding Surgeon card missing")
 else:
     card = fs.group(1)
     if "$299" not in card or "/yr" not in card:
-        fail("index.html: Founding Surgeon must show $299 /yr")
+        fail("founding-surgeon/index.html: Founding Surgeon must show $299 /yr")
     if "data-monthly" in card or "data-annual" in card:
-        fail("index.html: Founding Surgeon price must not be controlled by the billing selector")
-if "$99/" in idx or ">$99<" in idx:
-    fail("index.html: stale $99 Founding Surgeon price")
-for claim in ["Google Drive", "transient"]:
-    if claim in idx:
-        fail(f"index.html: withdrawn storage claim present: {claim!r}")
+        fail("founding-surgeon/index.html: Founding Surgeon price must not be controlled by the billing selector")
+for p in pages:
+    s_ = read(p) or ""
+    if "$99/" in s_ or ">$99<" in s_:
+        fail(f"{p}: stale $99 Founding Surgeon price")
+for p in ["index.html", "features/index.html", "how-it-works/index.html", "privacy-security/index.html", "faq/index.html"]:
+    for claim in ["Google Drive", "transient"]:
+        if claim in (read(p) or ""):
+            fail(f"{p}: withdrawn storage claim present: {claim!r}")
 
 # 4. Advisory panel invariants
 ap = read("advisory-panel/index.html") or ""

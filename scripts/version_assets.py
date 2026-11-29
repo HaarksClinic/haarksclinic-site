@@ -1,9 +1,9 @@
-"""Stamp local stylesheet references with a content hash (?v=...) so HTML and CSS update together.
+"""Stamp local stylesheet and script references with a content hash (?v=...) so HTML, CSS and JS update together.
 
-Cloudflare caches .css for up to the origin max-age (600 s) while HTML is served fresh, so without
-versioned URLs a deploy can briefly pair new HTML with old CSS.
+Cloudflare caches .css/.js for up to the origin max-age (600 s) while HTML is served fresh, so without
+versioned URLs a deploy can briefly pair new HTML with old CSS or JS.
 
-Run from the repo root after editing any local .css file:   python3 scripts/version_assets.py
+Run from the repo root after editing any local .css/.js file: python3 scripts/version_assets.py
 Check only (used in CI, exits 1 if a stamp is stale):     python3 scripts/version_assets.py --check
 """
 import hashlib
@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REF = re.compile(r'(href=")([^"?#]+\.css)(\?v=[0-9a-f]+)?(")')
+REF = re.compile(r'((?:href|src)=")([^"?#]+\.(?:css|js))(\?v=[0-9a-f]+)?(")')
 
 
 def tracked_html():
