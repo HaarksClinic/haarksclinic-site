@@ -1,7 +1,50 @@
+# Haarks Clinic robots.txt
+# Search engines and user-requested AI retrieval (e.g. OAI-SearchBot, ChatGPT-User,
+# Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) are allowed via "*".
+# AI model-training crawlers are disallowed below.
+
 User-agent: *
 Allow: /
 
+# AI training crawlers
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Claude-Web
 User-agent: Google-Extended
-Allow: /
+User-agent: Google-CloudVertexBot
+User-agent: GoogleOther
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: omgili
+User-agent: cohere-ai
+User-agent: MistralAI-Training
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+User-agent: QualifiedBot
+User-agent: Cotoyogi
+User-agent: ICC-Crawler
+User-agent: atlassian-bot
+User-agent: FishBot
+User-agent: BorderxBot
+User-agent: NavuBot
+User-agent: SemrushBot-SWA
+User-agent: WARDBot
+User-agent: magpie-crawler
+User-agent: KimiBot
+User-agent: CitibotSiteCrawler
+User-agent: Baiduspider
+User-agent: PetalBot
+Disallow: /
+
+# Bulk scraping agents
+User-agent: FireCrawl
+User-agent: FirecrawlAgent
+User-agent: ChathiveCrawler
+Disallow: /
 
 Sitemap: https://www.haarksclinic.com/sitemap.xml
