@@ -94,8 +94,123 @@
       "ogType": "website",
       "pageType": "WebPage",
       "breadcrumb": [],
-      "includeApp": true,
+      "includeApp": false,
+      "faq": false
+    },
+    {
+      "file": "features/index.html",
+      "path": "/features/",
+      "title": "Features | Haarks Clinic",
+      "description": "Years of knowledge are scattered across drives, presentations, notes, protocols, and research. Haarks Clinic continuously discovers and organises that knowledge into a personal intelligence layer built exclusively for you.",
+      "ogTitle": "Features | Haarks Clinic",
+      "ogDescription": "Years of knowledge are scattered across drives, presentations, notes, protocols, and research. Haarks Clinic continuously discovers and organises that knowledge into a personal intelligence layer built exclusively for you.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Features",
+          "path": "/features/"
+        }
+      ]
+    },
+    {
+      "file": "how-it-works/index.html",
+      "path": "/how-it-works/",
+      "title": "How It Works | Haarks Clinic",
+      "description": "From the first case you log to the moment Haarks answers a question built around your own knowledge.",
+      "ogTitle": "How It Works | Haarks Clinic",
+      "ogDescription": "From the first case you log to the moment Haarks answers a question built around your own knowledge.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "How It Works",
+          "path": "/how-it-works/"
+        }
+      ]
+    },
+    {
+      "file": "privacy-security/index.html",
+      "path": "/privacy-security/",
+      "title": "Privacy & Security | Haarks Clinic",
+      "description": "Haarks Clinic is built on a per-surgeon isolation architecture. No surgeon's knowledge is ever accessible to another. Privacy is not a feature; it is the foundation.",
+      "ogTitle": "Privacy & Security | Haarks Clinic",
+      "ogDescription": "Haarks Clinic is built on a per-surgeon isolation architecture. No surgeon's knowledge is ever accessible to another. Privacy is not a feature; it is the foundation.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Privacy & Security",
+          "path": "/privacy-security/"
+        }
+      ]
+    },
+    {
+      "file": "pricing/index.html",
+      "path": "/pricing/",
+      "title": "Pricing | Haarks Clinic",
+      "description": "Pricing Plans. Choose the perfect tier for your medical practice.",
+      "ogTitle": "Pricing | Haarks Clinic",
+      "ogDescription": "Pricing Plans. Choose the perfect tier for your medical practice.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Pricing",
+          "path": "/pricing/"
+        }
+      ],
+      "includeApp": true
+    },
+    {
+      "file": "founding-surgeon/index.html",
+      "path": "/founding-surgeon/",
+      "title": "Founding Surgeon | Haarks Clinic",
+      "description": "Join the surgeons who will define how surgical knowledge is built and used, globally. This is a founding offer, 50 places only. Your subscription price is fixed at the $299/year founding rate for 3 years.",
+      "ogTitle": "Founding Surgeon | Haarks Clinic",
+      "ogDescription": "Join the surgeons who will define how surgical knowledge is built and used, globally. This is a founding offer, 50 places only. Your subscription price is fixed at the $299/year founding rate for 3 years.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Founding Surgeon",
+          "path": "/founding-surgeon/"
+        }
+      ],
+      "includeApp": true
+    },
+    {
+      "file": "faq/index.html",
+      "path": "/faq/",
+      "title": "FAQs | Haarks Clinic",
+      "description": "Questions. Everything you need to know before you start.",
+      "ogTitle": "FAQs | Haarks Clinic",
+      "ogDescription": "Questions. Everything you need to know before you start.",
+      "ogType": "website",
+      "pageType": "FAQPage",
+      "breadcrumb": [
+        {
+          "name": "FAQs",
+          "path": "/faq/"
+        }
+      ],
       "faq": true
+    },
+    {
+      "file": "contact/index.html",
+      "path": "/contact/",
+      "title": "Contact | Haarks Clinic",
+      "description": "For privacy questions, data requests or grievances, contact Haarks International OPC Private Limited at privacy@haarksclinic.com.",
+      "ogTitle": "Contact | Haarks Clinic",
+      "ogDescription": "For privacy questions, data requests or grievances, contact Haarks International OPC Private Limited at privacy@haarksclinic.com.",
+      "ogType": "website",
+      "pageType": "WebPage",
+      "breadcrumb": [
+        {
+          "name": "Contact",
+          "path": "/contact/"
+        }
+      ]
     },
     {
       "file": "specialties/index.html",

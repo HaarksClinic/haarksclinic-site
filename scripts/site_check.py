@@ -184,19 +184,21 @@ def main():
         fail('robots.txt blocks all crawlers')
 
     # Pricing: data/site.json == visible markup == JSON-LD offers.
-    home = sources['index.html']
+    plans_page = sources['pricing/index.html']
     for plan in SITE['pricing']['plans']:
         want = f'data-monthly="${plan["monthly"]}" data-annual="${plan["annual"]}"'
-        if want not in home:
-            fail(f'visible {plan["name"]} price markup differs from data/site.json ({want})')
+        if want not in plans_page:
+            fail(f'visible {plan["name"]} price markup on /pricing/ differs from data/site.json ({want})')
+    if plans_page.count('data-monthly="') != 6:
+        fail('unexpected number of priced elements on /pricing/')
     fd = SITE['pricing']['founding']
-    if f'<span class="hp-price">${fd["annual"].removesuffix(".00")}</span><span class="hp-period">/yr</span>' not in home:
-        fail('visible Founding Surgeon price differs from data/site.json')
-    if home.count('data-monthly="') != 6 or 'class="hp-card hp-founder"' not in home:
-        fail('unexpected number of priced elements on the home page')
+    founding_page = sources['founding-surgeon/index.html']
+    if (f'<span class="hp-price">${fd["annual"].removesuffix(".00")}</span><span class="hp-period">/yr</span>' not in founding_page
+            or 'class="hp-card hp-founder"' not in founding_page or 'data-monthly="' in founding_page):
+        fail('visible Founding Surgeon price on /founding-surgeon/ differs from data/site.json')
     want_offers = sorted([(p['monthly'], 'MON') for p in SITE['pricing']['plans']]
                          + [(p['annual'], 'ANN') for p in SITE['pricing']['plans']] + [(fd['annual'], 'ANN')])
-    for f in ('index.html', 'download.html'):
+    for f in [p['file'] for p in SITE['pages'] if p.get('includeApp')]:
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', sources[f], re.S).group(1))
         app = next(n for n in ld['@graph'] if n['@type'] == 'SoftwareApplication')
         got = sorted((o['price'], o['priceSpecification']['referenceQuantity']['unitCode']) for o in app['offers'])

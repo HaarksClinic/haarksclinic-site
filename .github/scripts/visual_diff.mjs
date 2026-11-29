@@ -13,10 +13,15 @@ const MAX_PX = Number(process.env.VD_MAX_PIXELS ?? 100);
 const CHROME = process.env.CHROME || (process.platform === 'darwin'
   ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : 'google-chrome');
 const TARGETS = [
-  { name: 'home', path: '/' }, { name: 'pricing', path: '/', clip: '#pricing' },
-  { name: 'advisory-panel', path: '/advisory-panel/' }, { name: 'privacy', path: '/privacy.html' },
-  { name: 'terms', path: '/terms.html' }, { name: 'account-deletion', path: '/account-deletion.html' },
+  { name: 'home', path: '/' }, { name: 'pricing', path: '/pricing/', clip: '#pricing' },
+  { name: 'founding-surgeon', path: '/founding-surgeon/' }, { name: 'features', path: '/features/' },
+  { name: 'faq', path: '/faq/' }, { name: 'advisory-panel', path: '/advisory-panel/' },
+  { name: 'privacy', path: '/privacy.html' }, { name: 'terms', path: '/terms.html' },
+  { name: 'account-deletion', path: '/account-deletion.html' },
 ];
+// A page that does not exist on the base side (newly added) is reported as "new" and not compared.
+import { existsSync } from 'node:fs';
+const existsIn = (dir, path) => existsSync(join(dir, path.endsWith('/') ? path + 'index.html' : path));
 const WIDTHS = [390, 1440];
 // Elements whose content changes on a timer (not a regression); hidden in both renders, layout kept.
 const MASK = ['#discovery'];
@@ -83,6 +88,7 @@ let failed = 0;
 try {
   const c = await cdp(port);
   for (const t of TARGETS) for (const w of WIDTHS) {
+    if (!existsIn(baseDir, t.path)) { console.log(`new  ${t.name}-${w}: page not on base, not compared`); continue; }
     const a = await shot(c, `http://127.0.0.1:${sb.address().port}${t.path}`, w, t.clip);
     const b = await shot(c, `http://127.0.0.1:${sh.address().port}${t.path}`, w, t.clip);
     await c.send('Page.navigate', { url: 'about:blank' }); await sleep(200);

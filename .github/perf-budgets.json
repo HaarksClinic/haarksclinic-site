@@ -1,40 +1,82 @@
 {
-  "_about": "Static size budgets enforced by .github/scripts/release_gate.py. Values = re-measured on the optimization release (self-hosted fonts now counted as local bytes; previously third-party) 2026-11-29 + ~15% headroom, rounded. eager_bytes: HTML + local CSS/JS/images not marked loading=lazy. total_bytes: all of those plus lazy images. requests: local + third-party script/style/image references. Byte counts are an upper bound (both <picture> sources and fallbacks are counted). Refresh after an intentional change with: python3 .github/scripts/release_gate.py --measure",
+  "_about": "Static size budgets enforced by .github/scripts/release_gate.py. Values = measured on the multi-page release (shared /site.css and /site.js now counted as local bytes) + ~15% headroom, rounded; third-party references 0. eager_bytes: HTML + local CSS/JS/images not marked loading=lazy. total_bytes: all of those plus lazy images. requests: local + third-party script/style/image references. Refresh after an intentional change with: python3 .github/scripts/release_gate.py --measure",
   "pages": {
     "index.html": {
-      "eager_bytes": 1704500,
-      "total_bytes": 2985500,
-      "requests": 12,
+      "eager_bytes": 1587500,
+      "total_bytes": 1587500,
+      "requests": 11,
+      "third_party": 0
+    },
+    "features/index.html": {
+      "eager_bytes": 231000,
+      "total_bytes": 231000,
+      "requests": 9,
+      "third_party": 0
+    },
+    "how-it-works/index.html": {
+      "eager_bytes": 217000,
+      "total_bytes": 217000,
+      "requests": 9,
+      "third_party": 0
+    },
+    "privacy-security/index.html": {
+      "eager_bytes": 218500,
+      "total_bytes": 218500,
+      "requests": 9,
+      "third_party": 0
+    },
+    "pricing/index.html": {
+      "eager_bytes": 229000,
+      "total_bytes": 229000,
+      "requests": 9,
+      "third_party": 0
+    },
+    "founding-surgeon/index.html": {
+      "eager_bytes": 282500,
+      "total_bytes": 1564000,
+      "requests": 11,
+      "third_party": 0
+    },
+    "faq/index.html": {
+      "eager_bytes": 222500,
+      "total_bytes": 222500,
+      "requests": 9,
+      "third_party": 0
+    },
+    "contact/index.html": {
+      "eager_bytes": 215500,
+      "total_bytes": 215500,
+      "requests": 9,
       "third_party": 0
     },
     "privacy.html": {
-      "eager_bytes": 151500,
-      "total_bytes": 151500,
-      "requests": 9,
+      "eager_bytes": 152500,
+      "total_bytes": 152500,
+      "requests": 8,
       "third_party": 0
     },
     "terms.html": {
-      "eager_bytes": 147000,
-      "total_bytes": 147000,
-      "requests": 9,
+      "eager_bytes": 148000,
+      "total_bytes": 148000,
+      "requests": 8,
       "third_party": 0
     },
     "account-deletion.html": {
-      "eager_bytes": 139000,
-      "total_bytes": 139000,
-      "requests": 9,
+      "eager_bytes": 139500,
+      "total_bytes": 139500,
+      "requests": 8,
       "third_party": 0
     },
     "disclaimer.html": {
-      "eager_bytes": 140500,
-      "total_bytes": 140500,
-      "requests": 9,
+      "eager_bytes": 141000,
+      "total_bytes": 141000,
+      "requests": 8,
       "third_party": 0
     },
     "advisory-panel/index.html": {
-      "eager_bytes": 241500,
+      "eager_bytes": 242000,
       "total_bytes": 368000,
-      "requests": 9,
+      "requests": 8,
       "third_party": 0
     }
   }
