@@ -1,0 +1,65 @@
+{
+  "_about": "Single source for the site header (dropdowns) and footer menus. Regenerate with: python3 scripts/build_nav.py",
+  "header": [
+    {"label": "Product", "items": [
+      {"label": "Features", "href": "/features/"},
+      {"label": "How It Works", "href": "/how-it-works/"},
+      {"label": "Privacy & Security", "href": "/privacy-security/"}
+    ]},
+    {"label": "Pricing", "items": [
+      {"label": "Subscription Plans", "href": "/pricing/"},
+      {"label": "Founding Surgeon", "href": "/founding-surgeon/"}
+    ]},
+    {"label": "For Hospitals", "items": [
+      {"label": "Hospitals", "href": "/hospitals"},
+      {"label": "Hospital Network", "href": "/hospital-network/"}
+    ]},
+    {"label": "Company", "items": [
+      {"label": "About Haarks", "href": "/about/"},
+      {"label": "Advisory Panel", "href": "/advisory-panel/"},
+      {"label": "Contact", "href": "/contact/"}
+    ]},
+    {"label": "Resources", "match": ["/resources/"], "items": [
+      {"label": "Specialties", "href": "/specialties/", "match": ["/specialties/"]},
+      {"label": "Use Cases", "href": "/use-cases/", "match": ["/use-cases/"]},
+      {"label": "Intelligence", "href": "/intelligence/"},
+      {"label": "FAQs", "href": "/faq/"}
+    ]}
+  ],
+  "cta": {"label": "Download App", "href": "/download"},
+  "footer": [
+    {"label": "Product", "items": [
+      {"label": "Features", "href": "/features/"},
+      {"label": "How It Works", "href": "/how-it-works/"},
+      {"label": "Privacy & Security", "href": "/privacy-security/"}
+    ]},
+    {"label": "Pricing", "items": [
+      {"label": "Subscription Plans", "href": "/pricing/"},
+      {"label": "Founding Surgeon", "href": "/founding-surgeon/"}
+    ]},
+    {"label": "For Hospitals", "items": [
+      {"label": "Hospitals", "href": "/hospitals"},
+      {"label": "Hospital Network", "href": "/hospital-network/"}
+    ]},
+    {"label": "Company", "items": [
+      {"label": "About Haarks", "href": "/about/"},
+      {"label": "Advisory Panel", "href": "/advisory-panel/"},
+      {"label": "Contact", "href": "/contact/"}
+    ]},
+    {"label": "Resources", "items": [
+      {"label": "Specialties", "href": "/specialties/"},
+      {"label": "Use Cases", "href": "/use-cases/"},
+      {"label": "Intelligence", "href": "/intelligence/"},
+      {"label": "Surgical Evidence", "href": "/intelligence/#evidence"},
+      {"label": "Resources", "href": "/resources/"},
+      {"label": "FAQs", "href": "/faq/"},
+      {"label": "App Downloads", "href": "/download"}
+    ]},
+    {"label": "Legal", "items": [
+      {"label": "Privacy Policy", "href": "/privacy"},
+      {"label": "Terms of Service", "href": "/terms"},
+      {"label": "Medical Disclaimer", "href": "/disclaimer"},
+      {"label": "Delete Account", "href": "/account-deletion"}
+    ]}
+  ]
+}
