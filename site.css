@@ -487,13 +487,21 @@ h1.hero-title {
 .source-pill-soon { padding:3px 10px; border-radius:9999px; background:rgba(142,142,147,0.06); border:1px solid rgba(142,142,147,0.12); color:rgba(142,142,147,0.5); font-size:11px; }
 .mockup-divider { height: 1px; background: var(--border); margin: 0 -20px; }
 
-/* ─── HERO PRODUCT IMAGE ─── */
-.hero-product-img {
-  display: block; width: calc(100% + 48px); max-width: 100vw; height: auto;
-  margin-left: -24px; margin-right: -24px;
-  border-radius: 36px;
-  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.8), 0 0 60px rgba(10,132,255,0.08);
+/* ─── HERO PHONES ─── */
+.hero-phones { display:flex; justify-content:center; align-items:center; width:100%; max-width:700px; margin:0 auto; padding:12px 0 8px; }
+.hp-phone {
+  position:relative; flex:0 0 auto; width:32%; padding:1.1%;
+  border-radius:15% / 7%;
+  background:linear-gradient(145deg,#e4e7ec 0%,#8a909a 18%,#2b2f36 42%,#1a1d22 58%,#7d848e 82%,#dfe3e8 100%);
+  box-shadow:0 34px 70px -22px rgba(0,0,0,0.9),0 0 0 1px rgba(255,255,255,0.05),0 0 48px rgba(10,132,255,0.07);
 }
+.hp-screen { border-radius:13.6% / 6.3%; background:#000; padding:3.2%; overflow:hidden; }
+.hp-screen img { display:block; width:100%; height:auto; border-radius:11% / 5.1%; }
+.hp-side { z-index:1; transform:translateY(5%); filter:brightness(0.9); }
+.hp-left { margin-right:-10%; }
+.hp-right { margin-left:-10%; }
+.hp-centre { width:56%; z-index:2; box-shadow:0 44px 90px -24px rgba(0,0,0,0.95),0 0 0 1px rgba(255,255,255,0.06),0 0 70px rgba(10,132,255,0.12); }
+@media (min-width:640px) { .hp-phone { width:30.5%; } .hp-centre { width:39%; } .hp-left { margin-right:-1%; } .hp-right { margin-left:-1%; } }
 
 /* ─── TRUST BELT ─── */
 .trust-belt {
@@ -973,7 +981,8 @@ footer {
   .hero-right { display: flex; align-items: center; justify-content: center; }
   h1.hero-title { font-size: clamp(34px, 3.2vw, 44px); }
   .hero-ctas { flex-direction: row; }
-  .hero-product-img { width: clamp(360px, 34vw, 460px); height: auto; max-width: 100%; margin: 0; }
+  .hero-inner { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+  .hero-phones { max-width: 720px; }
   .problem-grid { grid-template-columns: repeat(3, 1fr); }
   .privacy-grid { grid-template-columns: repeat(3, 1fr); }
   .founding-wrap { grid-template-columns: 280px 1fr; }
