@@ -30,3 +30,7 @@ Home `/` is a gateway; content lives on dedicated pages: `/features/`, `/how-it-
 
 ## Navigation
 Header dropdowns and the footer menu on all pages are generated from `data/navigation.json` by `python3 scripts/build_nav.py` (marker blocks `NAV`/`FOOTNAV` in HTML, `NAV` in site.css, content.css, legal.css and the inline styles of hospitals.html and download.html). Edit the JSON, run the script, then `python3 scripts/version_assets.py`. The Quality gates check fails if blocks are stale.
+
+## Published artifact
+pages.yml stages the site without `.github/`, `scripts/`, `data/`, `*.py`, `.gitignore` and `vercel.json`, then runs `.github/scripts/publish_clean.py`, which strips HTML/CSS/JS developer comments and generator markers from the staged copy (licence notices kept). Source files keep their comments and markers.
+
