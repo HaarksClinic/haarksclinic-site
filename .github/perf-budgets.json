@@ -2,9 +2,9 @@
   "_about": "Static size budgets enforced by .github/scripts/release_gate.py. Values = measured on the multi-page release (shared /site.css and /site.js now counted as local bytes) + ~15% headroom, rounded; third-party references 0. eager_bytes: HTML + local CSS/JS/images not marked loading=lazy. total_bytes: all of those plus lazy images. requests: local + third-party script/style/image references. Refresh after an intentional change with: python3 .github/scripts/release_gate.py --measure",
   "pages": {
     "index.html": {
-      "eager_bytes": 1587500,
-      "total_bytes": 1587500,
-      "requests": 11,
+      "eager_bytes": 717000,
+      "total_bytes": 717000,
+      "requests": 17,
       "third_party": 0
     },
     "features/index.html": {
