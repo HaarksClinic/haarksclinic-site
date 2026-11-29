@@ -27,3 +27,6 @@ After an intentional change in page weight: `python3 .github/scripts/release_gat
 
 ## Site structure (multi-page)
 Home `/` is a gateway; content lives on dedicated pages: `/features/`, `/how-it-works/`, `/privacy-security/`, `/pricing/` (three plans + billing selector), `/founding-surgeon/` ($299/yr card + More Information panel), `/faq/`, `/contact/`, plus `/about/`, `/advisory-panel/`, `/download`, `/specialties/`, `/use-cases/`, `/intelligence/`, `/resources/`, `/hospitals`, `/hospital-network/` and the legal pages. Pages built from the home template share `/site.css` and `/site.js` (stamped `?v=` by `scripts/version_assets.py`). Adding a page: create it, add it to `data/site.json`, run `python3 scripts/build_site_meta.py` and `python3 scripts/version_assets.py`, add it to `REQUIRED` in `release_gate.py` and to `TARGETS` in `visual_diff.mjs` if it should be protected.
+
+## Navigation
+Header dropdowns and the footer menu on all pages are generated from `data/navigation.json` by `python3 scripts/build_nav.py` (marker blocks `NAV`/`FOOTNAV` in HTML, `NAV` in site.css, content.css, legal.css and the inline styles of hospitals.html and download.html). Edit the JSON, run the script, then `python3 scripts/version_assets.py`. The Quality gates check fails if blocks are stale.

@@ -47,6 +47,10 @@ jobs:
         working-directory: head
         run: python3 scripts/version_assets.py --check
 
+      - name: Navigation blocks current
+        working-directory: head
+        run: python3 scripts/build_nav.py --check
+
       - name: Visual regression (base vs head)
         env:
           CHROME: google-chrome
